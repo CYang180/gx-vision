@@ -626,6 +626,20 @@ header nav{gap:16px}
   $$('.languages button').forEach(button=>button.onclick=()=>{
     lang=button.id;try{localStorage.gxVisionLanguage=lang}catch{}translate()
   });
+  // Retry a transient network failure, but never replace a newer photo in the viewer.
+  function loadPhoto(img,file,onFailure){
+    let remaining=2;
+    function retry(){
+      if(!img.isConnected||img.getAttribute('src')!==file)return;
+      if(!remaining||file.startsWith('data:')){img.onerror=null;onFailure();return}
+      const delay=remaining--===2?700:2000;
+      setTimeout(()=>{
+        if(img.isConnected&&img.onerror===retry&&img.getAttribute('src')===file)img.src=file;
+      },delay);
+    }
+    img.onerror=retry;
+    img.src=file;
+  }
   function showWorks(){
     const query=$('#query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const restricted=!!(filters.size||query.length);
@@ -641,8 +655,8 @@ header nav{gap:16px}
       frame.className='frame';button.className='work';
       img.loading='lazy';img.decoding='async';img.alt=p.title||t(p.album)+' '+(i+1);
       img.width=p.width;img.height=p.height;
-      img.onerror=()=>{img.alt=t('previewError')};
-      img.src=p.file;frame.append(img);button.append(frame);
+      loadPhoto(img,p.file,()=>{img.alt=t('previewError')});
+      frame.append(img);button.append(frame);
       const cap=document.createElement('p');cap.className='credit';printCredit(cap,p);button.append(cap);
       const tags=photoTags(p).map(tagName);
       if(tags.length){
@@ -674,11 +688,11 @@ header nav{gap:16px}
     printCredit($('#caption'),p);
     $('#prevBtn').hidden=$('#nextBtn').hidden=visible.length<2;
     $('#missing').hidden=true;full.hidden=false;
-    full.alt=p.title||t(p.album);full.src=p.file;
+    full.alt=p.title||t(p.album);
+    loadPhoto(full,p.file,()=>{full.hidden=true;$('#missing').hidden=false});
     if(!viewer.open)viewer.showModal();
   }
-  full.onerror=()=>{full.hidden=true;$('#missing').hidden=false};
-  viewer.onclose=()=>{full.removeAttribute('src');$('#caption').replaceChildren()};
+  viewer.onclose=()=>{full.onerror=null;full.removeAttribute('src');$('#caption').replaceChildren()};
   $('#viewer .dismiss').onclick=()=>viewer.close();
     $('#prevBtn').onclick=()=>openPhoto(viewIndex-1);
   $('#nextBtn').onclick=()=>openPhoto(viewIndex+1);
