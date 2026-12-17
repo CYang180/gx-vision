@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RWnFNofixgwwWBDw6Jehs73uaMEFpyPCVEnxR5oo488='; style-src 'unsafe-inline'; connect-src https://miglgpwrwowoyiuxitgc.supabase.co; img-src 'self' data: blob: https://miglgpwrwowoyiuxitgc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
 <meta name="description" content="观象VISION，摄影作品集。见天地，见众生，见自己。">
@@ -28,8 +29,13 @@ header{height:clamp(94px,12.5svh,148px)}
 #viewer .wordmark{width:126px}
 #position{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 header nav{display:flex;align-items:center;gap:clamp(22px,2.6vw,50px)}
-header nav,.languages{font-size:.91rem;letter-spacing:.05em}
+header nav,.primary,.outline,.actions,.languages{font-size:.91rem;letter-spacing:.05em}
 .index-link{min-height:44px}
+.primary,.outline{min-height:44px;padding:0 22px;letter-spacing:.065em;border-radius:4px}
+.primary{color:#fff;background:#211db5}
+.primary:hover:enabled{background:#171388}
+.outline{border:1px solid #aeb1a8}
+.outline:hover{border-color:var(--ink)}
 .index-link:hover,.dismiss:hover,.languages button:hover,.tabs a:hover{color:#1f1ab7}
 main{flex:1;display:flex;flex-direction:column;position:relative}
 #home{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.52vw,36px);min-height:max(490px,38vw);max-height:1440px}
@@ -81,15 +87,46 @@ footer{display:grid;grid-template-columns:1fr auto 1fr;min-height:clamp(68px,9sv
 #works{columns:3;column-gap:1.5vw}
 .work{display:block;width:100%;break-inside:avoid;text-align:left;margin-bottom:1.6rem}
 .work span{display:block;overflow:hidden;background:#e6e5df;position:relative}
+.work [data-cover]:after{content:attr(data-cover);position:absolute;top:12px;left:12px;padding:4px 10px;background:#121417bd;border:1px solid #ffffff47;color:#fff;font-size:.81rem;letter-spacing:.08em;border-radius:3px}
 .work img{display:block;width:100%;min-height:80px;object-fit:contain;transition:transform .6s}
 .work p{padding:12px 0;letter-spacing:.08em;font:1.1rem var(--serif);overflow-wrap:anywhere}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;z-index:5;padding:12px 20px;font-size:.91rem;box-shadow:0 6px 25px #0002;border-radius:5px;width:max-content;max-width:93vw}
+.loaderror,#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;z-index:5;padding:12px 20px;font-size:.91rem;box-shadow:0 6px 25px #0002;border-radius:5px;width:max-content;max-width:93vw}
+.loaderror button{text-decoration:underline;margin-left:10px}
 html:has(dialog[open]){overflow:hidden}
 dialog{background:var(--paper);color:var(--ink);border:0;border-radius:6px;padding:0;width:min(528px,94vw);max-height:92dvh;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(13,17,14,.55);backdrop-filter:blur(4px)}
+form,#confirm{padding:30px}
 dialog h2{font:500 1.7rem var(--serif);letter-spacing:.075em}
 .icon{width:42px;height:42px;flex-shrink:0}
 .row .icon{margin-right:-10px}
+fieldset{padding:0;border:0;min-width:0;margin:24px 0 0}
+legend{font-size:.9rem;letter-spacing:.06em;margin-bottom:10px;padding:0}
+.options{display:flex;gap:10px}
+.options label{position:relative;flex:1}
+.options input{opacity:0;position:absolute}
+.options span{display:block;cursor:pointer;padding:10px 2px;text-align:center;border:1px solid var(--line);border-radius:3px;letter-spacing:.08em;font:1rem/1.5 var(--serif)}
+.options :checked+span{background:#edecfb;color:#211db5;border-color:#211db5}
+.options :focus-visible+span{outline:2px solid #1f1ab7}
+#drop{flex-direction:column;width:100%;border:1px dashed #aaada3;min-height:152px;margin-top:24px;padding:18px 10px;border-radius:4px}
+#drop:enabled:hover,#drop.drag{background:#e8ebe6;border-color:#555c56}
+#drop svg{width:2rem;height:2rem;stroke-width:1.2;color:#59645b}
+#drop small{color:var(--muted);font-size:.82rem}
+#drop.more{min-height:44px;padding:12px;flex-direction:row}
+#drop.more svg{height:20px;width:20px}
+#drop.more small{display:none}
+#selection{padding-top:16px;font-size:.9rem;color:var(--muted)}
+#progress{width:100%;height:7px;display:block;margin:20px 0 0;accent-color:#211db5}
+#progress:not([hidden])+#message{color:var(--ink);margin-top:8px}
+#pending{max-height:24vh;overflow:auto}
+.queued{display:flex;align-items:center;gap:14px;padding-top:16px}
+.queued img{width:62px;height:62px;flex:none;object-fit:cover;background:#e6e5df}
+.queued div{flex:1;min-width:0}
+.queued small{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.queued input{width:100%;min-width:0;border:0;background:transparent;border-bottom:1px solid var(--line);padding:.5rem 0}
+output{display:block;white-space:pre-line;font-size:.875rem;max-height:12vh;overflow:auto;overflow-wrap:anywhere;color:#963626}
+output:not(:empty){margin-top:16px}
+.actions{display:flex;align-items:center;justify-content:end;gap:28px;margin-top:26px}
+.actions button{min-height:44px}
 #viewer{width:100vw;height:100dvh;max-height:none;max-width:none;overflow:hidden;background:#111311;color:#fff;padding:0 3vw;border-radius:0}
 #viewer[open]{display:flex;flex-direction:column}
 #viewer .row{height:72px;flex:none}
@@ -101,9 +138,22 @@ dialog h2{font:500 1.7rem var(--serif);letter-spacing:.075em}
 #prevBtn{left:0}#nextBtn{right:0}
 #caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--serif)}
 .photo-actions{gap:clamp(10px,2vw,26px)}
-.photo-actions{justify-content:center}
+body:not(.managing) .photo-actions{justify-content:center}
+#cover,#move{flex:none;color:white;border:1px solid #ffffff60;padding:0 14px;min-height:40px;border-radius:4px;font-size:.89rem;letter-spacing:.04em}
+#move{margin-left:auto}
+#cover:hover:enabled,#move:hover:enabled{background:#ffffff18;border-color:#fff}
+#cover.current{background:#ffffff12}
+.move-photo{display:flex;align-items:center;gap:15px;margin-top:22px}
+.move-photo img{width:64px;height:64px;object-fit:cover;flex:none}
+.move-photo p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font:500 1.05rem/1.45 var(--serif)}
+.move-photo small{display:block;color:var(--muted);margin-top:5px;font-size:.86rem}
+#moveNote{margin-top:15px;font-size:.9rem;line-height:1.7;color:var(--muted)}
+#moveDialog .actions{margin-top:24px}
 #viewer #toast{bottom:auto;top:76px;border:1px solid #ffffff40;background:#141615ec;text-align:center}
 body:has(#wechat:focus)>#toast{bottom:70px}
+#confirm{width:min(410px,92vw)}
+#confirm p{margin-top:15px}
+#yes{background:#a53727}
 @media(max-width:980px){
 :root{--pad:3vw}
 #home{min-height:490px}
@@ -120,8 +170,9 @@ header nav{gap:16px}
 .index-link{width:34px}
 .index-link svg{width:21px;height:21px}
 .index-link span{display:none}
-.index-link{width:auto}
-.index-link span{display:inline}
+body:not(.managing) .index-link{width:auto}
+body:not(.managing) .index-link span{display:inline}
+.primary,.outline{padding:0 15px;min-height:40px}
 #home{grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:16px;flex:none;min-height:0;max-height:none}
 .chapter{height:clamp(350px,113vw,590px)}
 .chapter-title{top:19%}
@@ -131,11 +182,20 @@ header nav{gap:16px}
 .tabs a:first-child:after{margin:0}
 .album-title{padding:26px 0}
 #works{columns:1}
+form,#confirm{padding:22px}
+.options{gap:6px}
+.options span{font-size:.93rem;letter-spacing:.01em}
+#drop{margin-top:16px}
 #viewer{padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#clear{color:#211db5}
+/* Submissions use the same paper, ink and indigo as the gallery. */
+.review-link{min-height:44px;gap:6px;white-space:nowrap}
+.review-link[aria-current],.review-link:hover,#clear{color:#211db5}
+#waiting{min-width:1.55em;text-align:center;padding:1px 5px;border-radius:20px;background:#e7e6f4;color:#211db5;font-size:.81rem;font-weight:500}
+#reviewHint{color:var(--muted);margin:0 0 30px;line-height:1.8}
+#reloadReview{margin-left:auto}
 #find{margin:0 0 30px}
 .find-tools{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:.9rem}
 .search{display:flex;align-items:center;gap:10px;width:min(22rem,100%);border-bottom:1px solid #b2b4ac;color:var(--muted)}
@@ -153,10 +213,31 @@ header nav{gap:16px}
 .work small,#caption small{font:400 .9rem/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.05em;color:var(--muted);overflow-wrap:anywhere}
 .work small+small{font-size:.82rem;letter-spacing:.02em}
 #works:has(.work:only-child){columns:1;max-width:680px}
+#uploader{width:min(554px,94vw)}
+.tag-picker{margin-top:16px;font-size:.91rem}
+.tag-picker summary{cursor:pointer;line-height:2.1}
+#pickedTags{margin-left:10px;color:#211db5;font-weight:600}
+#tagOptions{margin-top:8px}
+#drop{margin-top:15px}
+#archive,#terms{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+#archive{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+#archive p{margin-top:5px;color:var(--ink);line-height:1.7;white-space:pre-line}
+#terms h3{margin:0 0 6px;font-size:.94rem;font-weight:550;letter-spacing:.05em}
+#terms p{font-size:.89rem;line-height:1.75;color:#525650}
+#terms label{display:flex;align-items:flex-start;gap:10px;margin-top:12px;cursor:pointer;font-size:.9rem;line-height:1.6}
+#consent{flex:none;accent-color:#211db5;width:17px;height:17px;margin:3px 0 0}
+#pending{max-height:30dvh}
+.queued img{width:74px;height:82px}
+.queued input{padding:6px 0}
 #viewer .photo-actions{height:auto;min-height:84px;padding:12px 0;max-height:26dvh}
 #caption{display:grid;gap:2px;white-space:normal;min-width:0;max-height:19dvh;overflow:auto;overflow-wrap:anywhere}
-#caption{text-align:center}
+body:not(.managing) #caption{text-align:center}
 #caption small{color:#d7d9d4}
+#reviewDetails{padding:10px 0 0;font-size:.88rem;color:#c5c6c1;text-align:center;max-height:10dvh;overflow:auto}
+#decide{display:flex;align-items:center;gap:20px;flex:none;font-size:.91rem}
+#decide button{min-height:42px}
+#accept{padding:0 17px;border-radius:4px;background:var(--paper);color:var(--ink)}
+#reject{color:#edd2cc}
 @media(max-width:820px){
   header nav{gap:16px}
   footer{grid-template-columns:auto 1fr auto;letter-spacing:.045em;column-gap:12px}
@@ -165,9 +246,18 @@ header nav{gap:16px}
 @media(max-width:700px){
   .find-tools{gap:8px 18px}.search{width:100%}
   header nav{gap:11px;font-size:.875rem}
-  .index-link{width:34px}
-  .index-link span{display:none}
+  header .primary{padding:0 12px;gap:6px}
+  .managing .review-link{font-size:.85rem}
+  body:not(.managing) .index-link{width:34px}
+  body:not(.managing) .index-link span{display:none}
   .album-title{flex-wrap:wrap;gap:10px 14px}
+  #reloadReview{padding:0 12px}
+  .managing #viewer .photo-actions{flex-wrap:wrap;justify-content:center;gap:10px 16px;max-height:34dvh;overflow:auto}
+  .managing #viewer #caption{width:100%;max-height:10dvh;text-align:center}
+  #move{margin-left:0}
+  #decide{gap:16px}
+  .queued img{width:56px;height:68px}.queued{gap:10px}
+  .queued input{font-size:.94rem}
 }
 @media(max-width:700px){
   footer{grid-template-columns:1fr auto;padding:10px 0}
@@ -177,22 +267,44 @@ header nav{gap:16px}
 @media(max-width:470px){
   .contact{flex-direction:column;gap:0}
   body:has(#wechat:focus)>#toast{bottom:158px}
+  .managing .brand .wordmark{display:none}
+  .managing .compact-mark{display:block}
+  .managing .index-link{width:27px}
+  .managing header nav{gap:9px}
+  .managing header .primary{font-size:.86rem}
   #viewer .photo-actions{gap:9px}
+  #cover,#move,#accept{padding:0 9px;font-size:.85rem;letter-spacing:0}
+  #move svg,#cover svg{display:none}
+  #decide{gap:10px}
+  #moveForm .options span:lang(en){letter-spacing:0;font-size:.875rem}
 }
 @media(max-width:365px){
+  header .primary{padding:0 8px}
+  header .primary svg{display:none}
 }
 
-
-.work img{height:auto}.index-link{width:auto}.index-link span{display:inline}
-@media (max-width:380px){#viewer .wordmark{width:78px}#position{font-size:.77rem;letter-spacing:0}.tabs{font-size:.79rem}}
-@media (min-width:981px){#works:has(.work:nth-child(2):last-child){columns:2}}
+#copyright{min-height:44px;letter-spacing:inherit;justify-self:start;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default}
+#login{width:min(418px,92vw)}
+#login label{display:grid;gap:8px;margin-top:24px;letter-spacing:.07em;color:var(--muted);font-size:.92rem}
+#login input{display:block;width:100%;height:46px;color:var(--ink);border:1px solid #c9cac4;border-radius:4px;padding:10px 12px;background:#fff;font-size:1rem}
+#login input:focus{border-color:#211db5}
+#login .primary{min-width:100px}
+.manage-bar{display:flex;align-items:center;justify-content:space-between;border-block:1px solid var(--line);margin-bottom:20px;font-size:.92rem;letter-spacing:.09em}
+.manage-bar span{font-weight:550}
+#logout{min-height:44px;color:#211db5}
+.work img{height:auto}
+@media(min-width:981px){#works:has(.work:nth-child(2):last-child){columns:2}}
+@media(max-width:380px){#viewer .wordmark{width:78px}#position{font-size:.77rem;letter-spacing:0}.tabs{font-size:.79rem}}
+@media(max-width:350px){.managing header nav{gap:7px}.managing .review-link{gap:2px}.managing header .primary{font-size:.8rem;padding-inline:8px}}
 </style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx=".7"/><rect x="14" y="3" width="7" height="7" rx=".7"/><rect x="3" y="14" width="7" height="7" rx=".7"/><rect x="14" y="14" width="7" height="7" rx=".7"/></symbol>
 <symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="1.7"/><path d="m3 17 6-6 4.5 4.5 3.5-3.5 4.5 4.5"/><circle cx="15" cy="8.5" r="1.5"/></symbol>
+<symbol id="del" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/></symbol>
 <symbol id="prev" viewBox="0 0 24 24"><path d="m15.5 4.5-8 7.5 8 7.5"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="m8.5 4.5 8 7.5-8 7.5"/></symbol>
 <symbol id="stack" viewBox="0 0 24 24"><rect x="2" y="6" width="16.5" height="14.5" rx="1.6"/><path d="M6 2.5h14A2 2 0 0 1 22 4.5V17"/></symbol>
@@ -204,9 +316,15 @@ header nav{gap:16px}
   </a>
   <nav>
     <a class="index-link" href="#all" data-label="all"><svg><use href="#grid"/></svg><span data-i="all">全部作品</span></a>
+    <a class="review-link" href="#review" data-manage hidden><span data-i="review">投稿审核</span><b id="waiting" hidden></b></a>
+    <button class="primary upload" disabled><svg><use href="#add"/></svg><span data-i="submitWork">作品投稿</span></button>
   </nav>
 </header>
 <main>
+<div class="manage-bar" data-manage hidden>
+  <span data-i="managing">作品管理</span>
+  <button type="button" id="logout" data-i="logout">退出登录</button>
+</div>
 <section id="home" aria-label="观象VISION">
   <a class="chapter" href="#earth">
     <canvas aria-hidden="true"></canvas>
@@ -232,7 +350,7 @@ header nav{gap:16px}
     <a href="#people" data-i="people">见众生</a>
     <a href="#self" data-i="self">见自己</a>
   </nav>
-  <div class="album-title"><h1></h1><p></p></div>
+  <div class="album-title"><h1></h1><p></p><button id="reloadReview" class="outline" type="button" data-i="reload" hidden>刷新</button></div>
   <p id="albumIntro" hidden></p>
   <div id="find">
     <div class="find-tools">
@@ -242,16 +360,19 @@ header nav{gap:16px}
     </div>
     <div class="choices" id="filters" hidden></div>
   </div>
+  <p id="reviewHint" data-i="reviewHint" hidden>打开照片查看原图和署名。审核通过后，作品会在所选相册公开展示。</p>
   <div id="works"></div>
   <div class="empty" hidden>
     <svg><use href="#image"/></svg>
     <p data-i="unpublished">作品尚未展出</p>
     <a class="browse" href="#home" data-i="browse">浏览相册</a>
+    <button class="upload outline" disabled><svg><use href="#add"/></svg><span data-i="submitWork">作品投稿</span></button>
   </div>
 </section>
+<div class="loaderror" role="status" hidden><span data-i="loadError">暂时无法读取相册。</span><button id="refresh" data-i="retry">重试</button></div>
 </main>
 <footer>
-  <span>© <span id="year"></span> 观象VISION</span>
+  <button type="button" id="copyright" aria-haspopup="dialog"><span>© <span id="year">2026</span> 观象VISION</span></button>
   <div class="contact">
     <button id="wechat" type="button" aria-label="复制微信号 CYang180" title="复制微信号">
       <span>WeChat: <span id="wechatId">CYang180</span></span>
@@ -261,6 +382,45 @@ header nav{gap:16px}
   </div>
   <div class="languages"><button id="zh" lang="zh-CN">中文</button><i>/</i><button id="en" lang="en">EN</button></div>
 </footer>
+<dialog id="login" aria-labelledby="loginTitle">
+  <form id="loginForm" method="dialog" autocomplete="on">
+    <div class="row"><h2 id="loginTitle" data-i="loginTitle">管理员登录</h2><button class="dismiss icon" type="button" data-label="close"><svg><use href="#close"/></svg></button></div>
+    <label><span data-i="username">用户名</span><input id="loginName" name="username" required autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="80"></label>
+    <label><span data-i="password">密码</span><input id="loginSecret" name="password" type="password" required autocomplete="current-password" maxlength="256"></label>
+    <output id="loginError" role="alert"></output>
+    <div class="actions"><button type="button" class="dismiss" data-i="cancel">取消</button><button type="submit" class="primary" data-i="signInButton">登录</button></div>
+  </form>
+</dialog>
+<dialog id="uploader" aria-labelledby="uploadTitle">
+  <form id="form">
+    <div class="row"><h2 id="uploadTitle" data-i="submitWork">作品投稿</h2><button class="icon dismiss" type="button" data-label="close"><svg><use href="#close"/></svg></button></div>
+    <fieldset>
+      <legend data-i="chooseAlbum">所属主题</legend>
+      <div class="options">
+        <label><input type="radio" name="album" value="earth" checked required><span data-i="earth">见天地</span></label>
+        <label><input type="radio" name="album" value="people"><span data-i="people">见众生</span></label>
+        <label><input type="radio" name="album" value="self"><span data-i="self">见自己</span></label>
+      </div>
+      <details class="tag-picker">
+        <summary><span data-i="pickTags">摄影标签（可多选）</span><small id="pickedTags"></small></summary>
+        <div class="choices" id="tagOptions"></div>
+      </details>
+      <input hidden id="files" type="file" accept="image/jpeg,image/png,image/webp,.jpeg,.jpg,.png,.webp" multiple>
+      <button id="drop" type="button"><svg><use href="#image"/></svg><span data-i="select">选择照片或拖放至此</span><small data-i="formats">可一次选择多张，支持 JPG、PNG 和 WebP</small></button>
+      <div id="selection" hidden></div>
+      <div id="pending"></div>
+      <div id="archive" hidden><span data-i="archive">归档预览</span><p></p></div>
+      <section id="terms">
+        <h3 data-i="termsHeading">投稿与展示授权</h3>
+        <p data-i="termsCopy">提交即免费、非独家授权观象VISION在本站展示所投照片、标题和署名，并制作展示所需的预览图。著作权仍归原权利人。照片将存储于 Supabase 东京项目，原图仅供站主审核，审核通过后才公开展示图。</p>
+        <label><input id="consent" type="checkbox" required><span data-i="consent">我确认有权投稿，已取得必要许可，并同意以上展示授权。</span></label>
+      </section>
+    </fieldset>
+    <progress id="progress" max="1" value="0" data-label="busy" hidden></progress>
+    <output id="message" aria-live="polite"></output>
+    <div class="actions"><button type="button" class="dismiss" data-i="cancel">取消</button><button type="submit" class="primary" id="submit" disabled data-i="submitReview">提交审核</button></div>
+  </form>
+</dialog>
 <dialog id="viewer" data-label="view">
   <div class="row"><img class="wordmark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1NTUuMjMiIGhlaWdodD0iMTEwIiB2aWV3Qm94PSIwIDAgNTU1LjIzIDExMCI+PHRpdGxlPuinguixoVZJU0lPTiDCtyBCPC90aXRsZT48ZyBpZD0iR1hfVklTSU9OIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1IDUpIHNjYWxlKDEpIj48ZyBpZD0iQ2hpbmVzZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDYyIDEpIHNjYWxlKDAuNDEpIj48ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGlkPSJnbHlwaF/op4JfMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSBzY2FsZSgxKSI+PHBhdGggZD0iTTEgNEgzOVYxNUMzOSA0OSAyNCA4MyAwIDEwMFY4NUMxNyA2OCAyNy41IDQyIDI3LjUgMTQuNUgxWiIvPjxwYXRoIGQ9Ik0xIDIxTDM5IDYyLjVWNzkuNUwxIDM4WiIvPjxwYXRoIGQ9Ik00NCA2N1Y0SDk0VjY3SDgyLjVWMTQuNUg1NS41VjY3WiIvPjxwYXRoIGQ9Ik02My41IDIxSDc0LjVWNDVDNzQuNSA3MiA2MCA5MSAzMyAxMDBWODhDNTMgODAgNjMuNSA2NiA2My41IDQ0WiIvPjxwYXRoIGQ9Ik02MS41IDYxTDcyLjUgNTFWODNRNzIuNSA4OCA3Ny41IDg4SDk3Vjk5SDc0LjVRNjEuNSA5OSA2MS41IDg2WiIvPjwvZz48ZyBpZD0iZ2x5cGhf6LGhXzIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNSAwKSBzY2FsZSgxKSI+PHBhdGggZD0iTTAgMjJMMjYgMEg0M0wzNS44IDZIODRWMTRMNzAuNSAyM0g5NFY0OUg2VjMxTDAgMzZaIE0xNyAzMS43VjQwLjNINDIuOFYzMS43WiBNNTQgMzEuN1Y0MC4zSDgzVjMxLjdaIE0xNS41IDIzSDU0TDY2IDE0LjVIMjUuOFoiLz48cGF0aCBkPSJNMzggNDZINTVDNDYgNTQgMjUgNjIgMSA2NlY1N1EyMiA1MyAzOCA0NloiLz48cGF0aCBkPSJNMzkgNTJMNDkgNDhRNjcgNTggNjcgODBWODdRNjcgMTAwIDUzIDEwMEgzNlY5MUg1MVE1NiA5MSA1NiA4NVY4MVE1NiA2MiAzOSA1MloiLz48cGF0aCBkPSJNMCA3M1EyNSA2OCA0NyA1NUw1MyA2MlEzMSA3NiAwIDgyWiIvPjxwYXRoIGQ9Ik0wIDkwUTMyIDgyIDU0IDY3TDU4IDc1UTM0IDkyIDAgMTAwWiIvPjxwYXRoIGQ9Ik02MCA2M0w5NSA1MFY2MEw4MCA2NUM4MyA3NCA4OSA4MSA5OCA4N1YxMDBDODMgOTIgNzQgODIgNzAgNjhMNjQgNzBaIi8+PC9nPjwvZz48L2c+PGcgaWQ9IkVuZ2xpc2giIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMCkgc2NhbGUoMSkiPjxnIGZpbGw9IiNGRkZGRkYiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PGcgaWQ9ImdseXBoX1ZfMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSBzY2FsZSgxKSI+PHBhdGggZD0iTTAgMkgyM0w0NyA3Nkw3MSAySDkzLjVMNTkgOThIMzRaIi8+PC9nPjxnIGlkPSJnbHlwaF9JXzIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMCAwKSBzY2FsZSgxKSI+PHBhdGggZD0iTTAgMkgyMVY5OEgwWiIvPjwvZz48ZyBpZD0iZ2x5cGhfU18zIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjkgMCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0wIDY3SDIxQzIxIDc4IDI4LjUgODMuMyA0MiA4My4zQzUzIDgzLjMgNjAgNzkuNSA2MCA3MkM2MCA2NiA1NiA2MyA0NSA2MC41TDI3IDU2LjRDMTAuNyA1Mi44IDMgNDQgMyAzMEMzIDExIDE5IDAgNDAgMEM2MyAwIDc4LjEgMTEuNiA3OC44IDMxSDU4QzU3IDIxIDUxIDE2LjggMzkuNSAxNi44QzMwIDE2LjggMjQgMjAuNSAyNCAyN0MyNCAzMi42IDI3LjUgMzUgMzggMzcuNUw1NSA0MS41Qzc0IDQ2IDgxIDU0LjUgODEgNjlDODEgODggNjUgMTAwIDQxLjIgMTAwQzE2IDEwMCAuNyA4OCAwIDY3WiIvPjwvZz48ZyBpZD0iZ2x5cGhfSV80IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTggMCkgc2NhbGUoMSkiPjxwYXRoIGQ9Ik0wIDJIMjFWOThIMFoiLz48L2c+PGcgaWQ9ImdseXBoX09fNSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ4IDApIHNjYWxlKDEpIj48cGF0aCBkPSJNLTQgNDcuMEMtMi41IDIwIDE4IDAgNDYgMFM5NC41IDIwIDk2IDQ3LjBINzQuNVE3MiAxOSA0NiAxOVEyMCAxOSAxNy41IDQ3LjBaIi8+PHBhdGggZD0iTTQgNTMuMEM1LjUgODAgMjYgMTAwIDU0IDEwMFMxMDIuNSA4MCAxMDQgNTMuMEg4Mi41UTgwIDgxIDU0IDgxUTI4IDgxIDI1LjUgNTMuMFoiLz48L2c+PGcgaWQ9ImdseXBoX05fNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU5IDApIHNjYWxlKDEpIj48cGF0aCBkPSJNMCA5OFYySDIyTDYzIDY1VjJIODRWOThINjJMMjAuNSAzNVY5OFoiLz48L2c+PC9nPjwvZz48L2c+PC9zdmc+" alt="观象VISION"><span id="position"></span><button type="button" class="icon dismiss" data-label="close"><svg><use href="#close"/></svg></button></div>
   <div class="stage">
@@ -269,7 +429,43 @@ header nav{gap:16px}
     <button id="prevBtn" class="icon" data-label="previous"><svg><use href="#prev"/></svg></button>
     <button id="nextBtn" class="icon" data-label="next"><svg><use href="#next"/></svg></button>
   </div>
-  <div class="row photo-actions"><div id="caption"></div></div>
+  <p id="reviewDetails" hidden></p>
+  <div class="row photo-actions">
+    <div id="caption"></div>
+    <button id="move" type="button" data-manage hidden aria-haspopup="dialog"><svg aria-hidden="true"><use href="#stack"/></svg><span data-i="move">调整模块</span></button>
+    <div id="decide" hidden>
+      <button id="reject" type="button" data-i="reject">不通过</button>
+      <button id="accept" type="button" data-i="approve">通过并展示</button>
+    </div>
+    <button id="cover" type="button" data-manage hidden><svg aria-hidden="true"><use href="#image"/></svg><span>设为封面</span></button>
+    <button id="remove" type="button" class="icon" data-label="delete" data-manage hidden><svg><use href="#del"/></svg></button>
+  </div>
+</dialog>
+<dialog id="moveDialog" aria-labelledby="moveTitle" data-manage hidden>
+  <form id="moveForm">
+    <div class="row"><h2 id="moveTitle" data-i="moveTitle">调整所属模块</h2><button class="icon dismiss" type="button" data-label="close"><svg><use href="#close"/></svg></button></div>
+    <div class="move-photo">
+      <img id="moveImage" alt="">
+      <div><p id="moveName"></p><small id="moveFrom"></small></div>
+    </div>
+    <fieldset>
+      <legend data-i="destination">选择目标模块</legend>
+      <div class="options">
+        <label><input type="radio" name="destination" value="earth" required><span data-i="earth">见天地</span></label>
+        <label><input type="radio" name="destination" value="people"><span data-i="people">见众生</span></label>
+        <label><input type="radio" name="destination" value="self"><span data-i="self">见自己</span></label>
+      </div>
+    </fieldset>
+    <p id="moveNote"></p>
+    <output id="moveError" role="alert"></output>
+    <div class="actions"><button type="button" class="dismiss" data-i="cancel">取消</button><button type="submit" class="primary" id="saveMove" disabled data-i="save">保存更改</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="deleteTitle" data-manage hidden>
+  <h2 id="deleteTitle">删除这张照片？</h2>
+  <p>删除后将无法恢复。</p>
+  <output id="deleteMessage"></output>
+  <div class="actions"><button class="dismiss" data-i="cancel">取消</button><button class="primary" id="yes">删除</button></div>
 </dialog>
 <div id="toast" role="status" hidden></div>
 <script>// The three chapter dividers are drawn locally. They never enter the photo collection.
@@ -535,16 +731,63 @@ header nav{gap:16px}
 })();
 
 (() => {
-  'use strict';
   const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-  const names=['earth','people','self'], filters=new Set();
-  const viewer=$('#viewer'), full=$('#photo');
-  const photos=[{"album":"earth","title":"","author":"晨央","tags":[],"cover":false,"width":1800,"height":1200,"file":"./gx-54574131fb20540b.jpg"},{"album":"people","title":"","author":"晨央","tags":["documentary"],"cover":false,"width":1280,"height":853,"file":"./gx-8111f47c85fc6e60.jpg"}];
-  const labels={"zh":{"home":"首页","all":"全部作品","earth":"见天地","people":"见众生","self":"见自己","portfolio":"摄影作品集","close":"关闭","view":"查看照片","previous":"上一张","next":"下一张","unpublished":"作品尚未展出","browse":"浏览相册","search":"搜索标题、作者或标签","tags":"摄影标签","reset":"清除筛选","noMatch":"没有匹配的作品","anonymous":"佚名","authorPrefix":"摄影 · ","previewError":"照片无法显示","earthLine":"记录世界的广阔","peopleLine":"理解生命的多样","selfLine":"探索内心的真实","earthIntro":"从山脊上的第一缕晨光，到城市天际线上的最后一抹晚霞。这里收录山川、建筑与旅途中的风景。","peopleIntro":"清晨的集市、傍晚的站台、饭桌旁的笑脸。透过肖像和纪实影像，看人们如何相遇、劳作与生活。","selfIntro":"一件旧物、一间空房、玻璃上的倒影，都可以是自画像。这里留给私人的记忆、情绪和想象。","copyWechat":"复制微信号","copiedWechat":"微信号已复制","manualCopy":"请手动复制微信号"},"en":{"home":"Home","all":"All photos","earth":"The World","people":"Humanity","self":"The Self","portfolio":"Photography","close":"Close","view":"View photo","previous":"Previous","next":"Next","unpublished":"No photographs on display yet","browse":"Browse albums","search":"Search by title, author or tag","tags":"Tags","reset":"Clear filters","noMatch":"No matching photographs","anonymous":"Anonymous","authorPrefix":"By ","previewError":"Unable to display photo","earthLine":"A world in view","peopleLine":"Lives in all their variety","selfLine":"A look within","earthIntro":"From first light on a ridge to the last glow above a city skyline, landscapes and architecture trace the paths we travel.","peopleIntro":"A morning market, a railway platform at dusk, a smile across the dinner table. Portraits and documentary photographs follow people at work and in one another’s company.","selfIntro":"A treasured object, an empty room, a reflection in glass. Each can be a self-portrait, a way to explore memory, emotion and imagination.","copyWechat":"Copy WeChat ID","copiedWechat":"WeChat ID copied","manualCopy":"Please copy the WeChat ID manually"}};
-  let lang='zh',current='home',visible=[],viewIndex=0,toastTimer;
-  try { if(localStorage.gxVisionLanguage==='en')lang='en' } catch{}
-  const t=k=>labels[lang][k], count=n=>lang==='zh'?n+' 张作品':n+(n===1?' photo':' photos');
-    const tagMap={
+  const names=['earth','people','self'];
+  const labels={
+    zh:{home:'首页',all:'全部作品',earth:'见天地',people:'见众生',self:'见自己',portfolio:'摄影作品集',upload:'上传照片',empty:'还没有作品',loadError:'暂时无法读取相册。',retry:'重试',chooseAlbum:'选择相册',select:'选择照片或拖放至此',formats:'可一次选择多张，支持 JPG、PNG 和 WebP',cancel:'取消',close:'关闭',send:'确认上传',view:'查看照片',previous:'上一张',next:'下一张',delete:'删除',question:'删除这张照片？',notice:'删除后将无法恢复。',removed:'照片已删除',title:'作品标题（选填）',remove:'移除',invalid:'请选择有效的 JPG、PNG 或 WebP 照片。',decode:'无法读取该照片，请换一张。',busy:'正在上传',done:'已上传',failed:'操作失败，请重试。',preview:'当前为只读预览。请在正式网站上传照片。',addMore:'继续添加照片',picked:'已选',complete:'已完成',signIn:'请登录后重新打开网站。'},
+    en:{home:'Home',all:'All photos',earth:'Landscapes',people:'People',self:'Self',portfolio:'Photography',upload:'Upload photos',empty:'No photos yet',loadError:'Unable to load photos.',retry:'Retry',chooseAlbum:'Choose an album',select:'Choose photos or drop them here',formats:'Select multiple photos · JPG, PNG or WebP',cancel:'Cancel',close:'Close',send:'Upload',view:'View photo',previous:'Previous',next:'Next',delete:'Delete',question:'Delete this photo?',notice:'This cannot be undone.',removed:'Photo deleted',title:'Title (optional)',remove:'Remove',invalid:'Choose a valid JPG, PNG or WebP photo.',decode:'Cannot open this file. Try another photo.',busy:'Uploading',done:'Uploaded',failed:'Could not complete the request. Please try again.',preview:'This preview is read only. Upload on the published site.',addMore:'Add more photos',picked:'Selected',complete:'Completed',signIn:'Please sign in and reopen this site.'}
+  };
+  Object.assign(labels.zh,{badge:'封面',setCover:'设为封面',restore:'恢复默认封面',saving:'保存中…',chosen:'封面已更新',restored:'已恢复默认封面',coverDelete:'这张照片是当前封面。删除后将恢复默认封面，照片无法找回。'});
+  Object.assign(labels.en,{badge:'Cover',setCover:'Set as cover',restore:'Restore default cover',saving:'Saving…',chosen:'Cover updated',restored:'Default cover restored',coverDelete:'This is the current cover. Deleting it restores the default cover and cannot be undone.'});
+  Object.assign(labels.zh,{unpublished:'作品尚未展出',browse:'浏览相册',readOnly:'当前仅可浏览作品。'});
+  Object.assign(labels.en,{unpublished:'No photographs on display yet',browse:'Browse albums',readOnly:'This portfolio is now read-only.'});
+  Object.assign(labels.zh,{
+    portfolio:'摄影作品集',chooseAlbum:'所属主题',review:'投稿审核',reload:'刷新',pending:'待审核',noReview:'暂时没有待审核的作品',
+    reviewHint:'打开照片查看原图和署名。审核通过后，作品会在所选主题下公开展示。',reviewError:'无法读取投稿，请刷新重试。',
+    search:'搜索标题、作者或标签',tags:'摄影标签',pickTags:'摄影标签（可多选）',reset:'清除筛选',noMatch:'没有匹配的作品',archive:'归档预览',
+    author:'作者（留空显示佚名）',anonymous:'佚名',authorPrefix:'摄影 · ',untitled:'未命名作品',submitWork:'作品投稿',submitReview:'提交审核',
+    termsHeading:'投稿与展示授权',termsCopy:$('#terms p').textContent,consent:$('#terms label span').textContent,
+    submitted:'已提交，等待审核',approve:'通过并展示',approved:'已通过审核并展示',reject:'不通过',rejected:'已拒绝投稿',
+    rejectTitle:'拒绝这张投稿？',rejectCopy:'作品不会公开，投稿原图将从待审核列表中删除，无法恢复。',
+    readOnly:'请使用站主账号登录后再管理作品。',reviewing:'正在发布…',reading:'正在读取投稿…',previewError:'照片无法显示'
+  });
+  Object.assign(labels.en,{
+    earth:'The World',people:'Humanity',self:'The Self',chooseAlbum:'Theme',review:'Review',reload:'Refresh',pending:'Pending',noReview:'No submissions awaiting review',
+    reviewHint:'Open a photograph to review the original and its credit. Approved work appears under the selected theme.',reviewError:'Could not load submissions. Please refresh.',
+    search:'Search by title, author or tag',tags:'Tags',pickTags:'Tags (select any)',reset:'Clear filters',noMatch:'No matching photographs',archive:'Preview',
+    author:'Author (defaults to Anonymous)',anonymous:'Anonymous',authorPrefix:'By ',untitled:'Untitled',submitWork:'Submit work',submitReview:'Submit for review',
+    termsHeading:'Permission to display your work',
+    termsCopy:'By submitting, you grant 观象VISION a non-exclusive, royalty-free license to display your photos, titles and credits on this site and to create previews for display. Copyright stays with the rights holder. Photos are stored with Supabase in Tokyo. Originals are private to the administrator. Only approved previews are published.',
+    consent:'I have the right to submit this work, have obtained the necessary permissions and agree to the display license.',
+    submitted:'Submitted for review',approve:'Approve & publish',approved:'Approved and published',reject:'Reject',rejected:'Submission rejected',
+    rejectTitle:'Reject this submission?',rejectCopy:'The photo will not be published. Its submitted original will be permanently deleted.',
+    readOnly:'Sign in as the site owner to manage work.',reviewing:'Publishing…',reading:'Loading submissions…',previewError:'Unable to display photo'
+  });
+  Object.assign(labels.zh,{
+    earthLine:'记录世界的广阔',peopleLine:'理解生命的多样',selfLine:'探索内心的真实',
+    earthIntro:'从山脊上的第一缕晨光，到城市天际线上的最后一抹晚霞。这里收录山川、建筑与旅途中的风景。',
+    peopleIntro:'清晨的集市、傍晚的站台、饭桌旁的笑脸。透过肖像和纪实影像，看人们如何相遇、劳作与生活。',
+    selfIntro:'一件旧物、一间空房、玻璃上的倒影，都可以是自画像。这里留给私人的记忆、情绪和想象。',
+    move:'调整模块',moveTitle:'调整所属模块',destination:'选择目标模块',save:'保存更改',
+    currentAlbum:'当前模块',moved:'已移至',movePending:'作品仍在待审列表中，通过审核后才会在新模块展示。',
+    moveHelp:'只更改所属模块，保留原图、标题、署名和标签。',
+    moveCover:'这张照片是当前模块的封面。移动后，原模块将恢复水墨封面，目标模块的封面保持不变。',
+    moveStale:'作品已发生变化，请刷新页面后再试。',copyWechat:'复制微信号',copiedWechat:'微信号已复制',manualCopy:'请手动复制微信号'
+  });
+  Object.assign(labels.en,{
+    earthLine:'A world in view',peopleLine:'Lives in all their variety',selfLine:'A look within',
+    earthIntro:'From first light on a ridge to the last glow above a city skyline, landscapes and architecture trace the paths we travel.',
+    peopleIntro:'A morning market, a railway platform at dusk, a smile across the dinner table. Portraits and documentary photographs follow people at work and in one another’s company.',
+    selfIntro:'A treasured object, an empty room, a reflection in glass. Each can be a self-portrait, a way to explore memory, emotion and imagination.',
+    move:'Change theme',moveTitle:'Change theme',destination:'Choose a theme',save:'Save changes',
+    currentAlbum:'Current theme',moved:'Moved to',movePending:'This submission will remain pending until you approve it for the new theme.',
+    moveHelp:'The original photo, title, credit and tags will stay the same.',
+    moveCover:'Moving this cover photo restores the original illustration here. The other theme will keep its cover.',
+    moveStale:'This work has changed. Refresh the page and try again.',copyWechat:'Copy WeChat ID',copiedWechat:'WeChat ID copied',manualCopy:'Please copy the WeChat ID manually'
+  });
+  Object.assign(labels.zh,{loginTitle:'管理员登录',password:'密码',username:'用户名',signInButton:'登录',signingIn:'登录中…',logout:'退出登录',managing:'作品管理',loggedOut:'已退出登录',expired:'登录已过期，请重新登录。',badLogin:'用户名或密码不正确。',slow:'操作频繁，请稍后再试。',network:'暂时无法连接，请稍后重试。'});
+  Object.assign(labels.en,{loginTitle:'Administrator sign in',password:'Password',username:'Username',signInButton:'Sign in',signingIn:'Signing in…',logout:'Sign out',managing:'Manage photos',loggedOut:'Signed out',expired:'Your session expired. Sign in again.',badLogin:'Incorrect username or password.',slow:'Too many requests. Please try again later.',network:'Unable to connect. Please try again.'});
+  const tagMap={
     nature:['自然风光','Nature'],architecture:['城市建筑','Architecture'],wildlife:['生态动物','Wildlife'],astro:['星空天文','Astrophotography'],travel:['旅行摄影','Travel'],
     portrait:['人像摄影','Portrait'],street:['街头摄影','Street'],documentary:['人文纪实','Documentary'],sports:['体育摄影','Sports'],society:['社会生活','Everyday life'],
     concept:['观念摄影','Conceptual'],mood:['情绪表达','Emotion'],experimental:['实验影像','Experimental'],still:['静物摄影','Still life'],personal:['私人叙事','Personal narrative'],
@@ -554,7 +797,70 @@ header nav{gap:16px}
   const tagName=key=>tagMap[key]?.[lang==='zh'?0:1];
   const photoTags=p=>Array.isArray(p.tags)?p.tags.filter(key=>keywords.includes(key)):[];
   const author=p=>!p.author?.trim()||p.author.trim()==='佚名'?t('anonymous'):p.author.trim();
-    function choices(parent,chosen,album,onChange){
+  const reviewUrl=id=>'/api/review/'+encodeURIComponent(id);
+  const reviewing=()=>canManage&&current==='review';
+  let submissions=[],reviewLoaded=false,reviewFailed=false,reviewRevision=0,deciding=false;
+  let filters=new Set(),chosenTags=new Set();
+  let lang='zh', current='home', photos=[],visible=[],loaded=false,failed=false,viewIndex=0,queue=[],busy=false;
+  let canManage=false, writeAccess=null;
+  let covers={}, savingCover=false;
+  try { if(localStorage.gxVisionLanguage==='en')lang='en' } catch{}
+  const t=k=>labels[lang][k], count=n=>lang==='zh'?n+' 张作品':n+(n===1?' photo':' photos');
+  const api='/api/photos', uploader=$('#uploader'),viewer=$('#viewer'),confirmBox=$('#confirm'),form=$('#form'),drop=$('#drop');
+  const moveDialog=$('#moveDialog'),moveForm=$('#moveForm'),moveButton=$('#move'),saveMove=$('#saveMove');
+  let moveTarget=null,moving=false;
+  const source=(id,small=false)=>api+'/'+encodeURIComponent(id)+(small?'/thumb':'');
+  function showCovers(){
+    $$('.chapter').forEach(chapter=>{
+      const id=covers[chapter.hash.slice(1)];
+      const old=chapter.querySelector('.cover-photo');
+      if(old && old.dataset.photo===id)return;
+      chapter.classList.remove('has-photo');
+      old?.remove();
+      if(!id)return;
+      const image=new Image();
+      image.className='cover-photo';
+      image.alt='';
+      image.dataset.photo=id;
+      image.onload=()=>{if(image.parentNode===chapter)chapter.classList.add('has-photo')};
+      const p=photos.find(x=>x.id===id);
+      if(!p)return;
+      chapter.querySelector('canvas').after(image);
+      showPublic(image,p,()=>image.remove());
+    });
+  }
+  function markCovers(){
+    $$('.work .frame').forEach((frame,i)=>{
+      const photo=visible[i];
+      if(canManage && photo && photo.id===covers[photo.album])frame.dataset.cover=t('badge');
+      else delete frame.dataset.cover;
+    });
+  }
+  function setAccess(allowed){
+    const enabled=allowed===true;
+    if(canManage!==enabled){
+      writeAccess?.abort();
+      writeAccess=enabled?new AbortController():null;
+      if(uploader.open)uploader.close();
+      if(moveDialog.open)moveDialog.close();
+      if(confirmBox.open)confirmBox.close();
+      if(viewer.open)viewer.close();
+      $('#toast').hidden=true;
+      submissions=[];reviewLoaded=reviewFailed=false;reviewRevision++;
+      canManage=enabled;
+    }
+    document.body.classList.toggle('managing',canManage);
+    $$('[data-manage]').forEach(control=>control.hidden=!canManage);
+    $('#terms').hidden=canManage;
+    $('#consent').required=!canManage;
+    $$('button.upload').forEach(button=>button.disabled=false);
+    for(const label of $$('.upload span,#uploadTitle')){
+      label.dataset.i=canManage?'upload':'submitWork';
+      label.textContent=t(label.dataset.i);
+    }
+    $('#waiting').hidden=!canManage||!submissions.length;
+  }
+  function choices(parent,chosen,album,onChange){
     const offset=names.indexOf(album)*5;
     const preferred=offset<0?[]:keywords.slice(offset,offset+5);
     parent.replaceChildren();
@@ -585,12 +891,39 @@ header nav{gap:16px}
     const words=[p.title,author(p),labels.zh[p.album],labels.en[p.album],...tags.flatMap(k=>tagMap[k])].join(' ').toLowerCase();
     return query.every(word=>words.includes(word));
   }
-  function toast(msg){
-    const toastBox=$('#toast');
-    toastBox.textContent=msg;toastBox.hidden=false;
-    clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toastBox.hidden=true},2500);
+  function showWorks(){
+    const review=reviewing(),query=$('#query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const restricted=!!(filters.size||query.length);
+    $('#clear').hidden=!restricted;
+    $('#toggleFilter').textContent=t('tags')+(filters.size?' ('+filters.size+')':'');
+    const albumPhotos=current==='all'?photos:photos.filter(p=>p.album===current);
+    visible=review?submissions:albumPhotos.filter(p=>filterMatches(p,query));
+    $('.album-title p').textContent=(review?reviewLoaded:loaded)?count(visible.length):'';
+    const empty=$('.empty');
+    empty.hidden=!(review?reviewLoaded:loaded)||!!visible.length;
+    $('.empty p').textContent=t(review?'noReview':restricted?'noMatch':canManage?'empty':'unpublished');
+    $('.empty .upload').hidden=review||restricted;
+    $('.browse').hidden=!review&&!restricted;
+    const works=$('#works');works.replaceChildren();
+    visible.forEach((p,i)=>{
+      const button=document.createElement('button'),frame=document.createElement('span'),img=new Image();
+      frame.className='frame';button.className='work';
+      img.loading='lazy';img.decoding='async';img.alt=p.title||t(p.album)+' '+(i+1);
+      if(review)privateThumb(img,p);
+      else showPublic(img,p,()=>{img.alt=t('previewError')});
+      frame.append(img);button.append(frame);
+      const cap=document.createElement('p');cap.className='credit';printCredit(cap,p);button.append(cap);
+      const tags=photoTags(p).map(tagName);
+      if(review)tags.unshift(t(p.album),new Date(p.created).toLocaleDateString(document.documentElement.lang));
+      else if(canManage&&current==='all')tags.unshift(t(p.album));
+      if(tags.length){
+        const row=document.createElement('small');row.textContent=tags.join(' · ');cap.append(row);
+      }
+      button.onclick=()=>openPhoto(i);works.append(button);
+    });
+    markCovers();
   }
-    function resetFilters(){
+  function resetFilters(){
     filters.clear();$('#query').value='';
     $('#filters').hidden=true;$('#toggleFilter').setAttribute('aria-expanded','false');
   }
@@ -600,7 +933,7 @@ header nav{gap:16px}
     $('#filters').hidden=!$('#filters').hidden;
     $('#toggleFilter').setAttribute('aria-expanded',String(!$('#filters').hidden));
   };
-  $('#year').textContent=new Date().getFullYear();
+  $('#year').textContent='2026';
   const wechat=$('#wechat'),wechatId=$('#wechatId');
   wechat.onclick=async()=>{
     try{
@@ -626,53 +959,21 @@ header nav{gap:16px}
   $$('.languages button').forEach(button=>button.onclick=()=>{
     lang=button.id;try{localStorage.gxVisionLanguage=lang}catch{}translate()
   });
-  // Retry a transient network failure, but never replace a newer photo in the viewer.
-  function loadPhoto(img,file,onFailure){
-    let remaining=2;
-    function retry(){
-      if(!img.isConnected||img.getAttribute('src')!==file)return;
-      if(!remaining||file.startsWith('data:')){img.onerror=null;onFailure();return}
-      const delay=remaining--===2?700:2000;
-      setTimeout(()=>{
-        if(img.isConnected&&img.onerror===retry&&img.getAttribute('src')===file)img.src=file;
-      },delay);
-    }
-    img.onerror=retry;
-    img.src=file;
-  }
-  function showWorks(){
-    const query=$('#query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const restricted=!!(filters.size||query.length);
-    $('#clear').hidden=!restricted;
-    $('#toggleFilter').textContent=t('tags')+(filters.size?' ('+filters.size+')':'');
-    visible=photos.filter(p=>(current==='all'||current===p.album)&&filterMatches(p,query));
-    $('.album-title p').textContent=count(visible.length);
-    $('.empty').hidden=!!visible.length;
-    $('.empty p').textContent=t(restricted?'noMatch':'unpublished');
-    const works=$('#works');works.replaceChildren();
-    visible.forEach((p,i)=>{
-      const button=document.createElement('button'),frame=document.createElement('span'),img=new Image();
-      frame.className='frame';button.className='work';
-      img.loading='lazy';img.decoding='async';img.alt=p.title||t(p.album)+' '+(i+1);
-      img.width=p.width;img.height=p.height;
-      loadPhoto(img,p.file,()=>{img.alt=t('previewError')});
-      frame.append(img);button.append(frame);
-      const cap=document.createElement('p');cap.className='credit';printCredit(cap,p);button.append(cap);
-      const tags=photoTags(p).map(tagName);
-      if(tags.length){
-        const row=document.createElement('small');row.textContent=tags.join(' · ');cap.append(row);
-      }
-      button.onclick=()=>openPhoto(i);works.append(button);
-    });
-  }
   function render(){
     const hash=location.hash.slice(1);
-    current=names.includes(hash)||hash==='all'?hash:'home';
-    const home=current==='home';
-    $('#home').hidden=!home;$('#album').hidden=home;
+    current=names.includes(hash)||hash==='all'||(hash==='review'&&canManage)?hash:'home';
+    const home=current==='home',review=reviewing();
+    $('#home').hidden=!home;
+    $('#album').hidden=home;
+    $('#reloadReview').hidden=$('#reviewHint').hidden=!review;
+    $('#reviewHint').textContent=t(reviewFailed?'reviewError':!reviewLoaded?'reading':'reviewHint');
+    if(review)$('.review-link').setAttribute('aria-current','page');
+    else $('.review-link').removeAttribute('aria-current');
+    $('#find').hidden=review;
     document.title='观象VISION · '+(home?t('portfolio'):t(current));
-    $$('.count span').forEach((el,i)=>el.textContent=count(photos.filter(p=>p.album===names[i]).length));
-    if(home){$('#works').replaceChildren();visible=[];window.paintCovers();return}
+    $('.loaderror').hidden=!failed;
+    $$('.count span').forEach((el,i)=>el.textContent=loaded?count(photos.filter(p=>p.album===names[i]).length):failed?t('view'):'…');
+    if(home){$('#works').replaceChildren();visible=[];showCovers();window.paintCovers();return}
     $$('.tabs a').forEach(a=>a.hash==='#'+current?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     $('.album-title h1').textContent=t(current);
     $('#albumIntro').hidden=!names.includes(current);
@@ -680,21 +981,526 @@ header nav{gap:16px}
     choices($('#filters'),filters,current,showWorks);
     showWorks();
   }
-  function openPhoto(idx){
-    if(!visible.length)return;
-    viewIndex=(idx+visible.length)%visible.length;
+  window.addEventListener('hashchange',()=>{
+    if(moveDialog.open)moveDialog.close();
+    if(confirmBox.open)confirmBox.close();
+    if(viewer.open)viewer.close();
+    resetFilters();render();window.scrollTo(0,0);
+    if(reviewing())loadReview();
+  });
+  const remote='https://miglgpwrwowoyiuxitgc.supabase.co/functions/v1/gx-api';
+  const clientWait=ms=>new Promise(r=>setTimeout(r,ms));
+  let session='',sessionTimeout,loginRevision=0;
+  const login=$('#login'), loginForm=$('#loginForm'), secret=$('#loginSecret');
+  let knocks=[];
+  $('#copyright').addEventListener('click',()=>{
+    const now=performance.now();
+    knocks=knocks.filter(at=>now-at<4000);
+    knocks.push(now);
+    if(knocks.length<5)return;
+    knocks=[];
+    if(canManage){location.hash='review';return}
+    if(login.open)return;
+    $('#loginError').textContent='';
+    login.showModal();
+    $('#loginName').focus();
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('#copyright'))knocks=[]},true);
+  function lockLogin(value){
+    const send=$('#loginForm button[type=submit]');
+    send.disabled=value;send.textContent=t(value?'signingIn':'signInButton');
+  }
+  login.onclose=()=>{loginRevision++;loginForm.reset();lockLogin(false)};
+  function endSession(expired=false){
+    const old=session;
+    session='';clearTimeout(sessionTimeout);revision++;
+    clearReview();setAccess(false);resetFilters();
+    if(location.hash==='#review')history.replaceState(null,'','#home');
+    render();
+    if(old)fetch(remote+'/logout',{method:'POST',headers:{'x-gallery':'1','x-gx-session':old},
+      credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(()=>{});
+    if(expired)toast(t('expired'));
+  }
+  $('#logout').onclick=()=>{endSession();toast(t('loggedOut'));refresh()};
+  window.addEventListener('pagehide',()=>{
+    if(!session)return;
+    const old=session;
+    session='';writeAccess?.abort();clearReview();clearTimeout(sessionTimeout);
+    fetch(remote+'/logout',{method:'POST',headers:{'x-gallery':'1','x-gx-session':old},credentials:'omit',keepalive:true}).catch(()=>{});
+  });
+  loginForm.onsubmit=async e=>{
+    e.preventDefault();
+    if($('#loginForm button[type=submit]').disabled)return;
+    const cycle=++loginRevision;
+    const body=JSON.stringify({username:$('#loginName').value.trim(),password:secret.value});
+    secret.value='';$('#loginError').textContent='';lockLogin(true);
+    try{
+      const data=await request('/api/login',{method:'POST',body,headers:{'content-type':'application/json'},signal:AbortSignal.timeout(30000)});
+      if(cycle!==loginRevision||!login.open){
+        if(data.session)fetch(remote+'/logout',{method:'POST',headers:{'x-gallery':'1','x-gx-session':data.session},credentials:'omit',keepalive:true}).catch(()=>{});
+        return;
+      }
+      if(!/^[a-f0-9]{64}$/.test(data.session)||!Number.isFinite(data.expires))throw new Error(t('network'));
+      session=data.session;
+      sessionTimeout=setTimeout(()=>endSession(true),4*3600*1000);
+      login.close();revision++;setAccess(true);resetFilters();
+      history.replaceState(null,'','#review');
+      window.scrollTo(0,0);render();loadReview();refresh();
+    }catch(error){
+      if(cycle!==loginRevision||!login.open)return;
+      $('#loginError').textContent=t(error.status===401?'badLogin':error.status===429?'slow':'network');
+      secret.focus()
+    }finally{if(cycle===loginRevision)lockLogin(false)}
+  };
+  async function request(url,opts={},binary=false){
+    if(!url.startsWith('/api/'))throw Error(t('failed'));
+    const method=opts.method||'GET',writing=method!=='GET';
+    const currentSession=session;
+    const h=new Headers(opts.headers||{});
+    if(writing)h.set('x-gallery','1');
+    if(currentSession)h.set('x-gx-session',currentSession);
+    let signal=opts.signal||AbortSignal.timeout(binary?90000:20000);
+    if(currentSession&&writeAccess&&AbortSignal.any)signal=AbortSignal.any([signal,writeAccess.signal]);
+    const endpoint=remote+url.slice(4);
+    let res;
+    for(let i=0;;i++){
+      try{
+        res=await fetch(endpoint,{...opts,headers:h,signal,credentials:'omit',redirect:'error',cache:'no-store'});
+        if(res.status<500||i>=1||writing)break;
+      }catch(err){
+        if(i>=1||writing||signal.aborted)throw err;
+      }
+      await clientWait(650);
+    }
+    if(res.status===401&&currentSession&&session===currentSession)endSession(true);
+    if(binary&&res.ok)return res.blob();
+    const data=await res.json().catch(()=>null);
+    if(!res.ok||!data)throw Object.assign(new Error(lang==='zh'&&data?.error||t(res.status===429?'slow':'failed')),{status:res.status});
+    return data
+  }
+  function displayUrl(photo){
+    if(photo?.local&&/^gx-[a-f0-9]{16}\.jpg$/.test(photo.local))return './'+photo.local;
+    return remote+'/photos/'+photo.id;
+  }
+  function showPublic(img,photo,failed){
+    let attempts=0;
+    const file=displayUrl(photo);
+    img.dataset.photo=photo.id;
+    function retry(){
+      if(img.getAttribute('src')!==file)return;
+      if(++attempts>2){img.onerror=null;failed();return}
+      setTimeout(()=>{
+        if(img.isConnected&&img.onerror===retry&&img.getAttribute('src')===file)img.src=file;
+      },attempts===1?700:2000)
+    }
+    img.onerror=retry;img.src=file;
+  }
+  const thumbs=new Map();
+  let originalURL='',reading=null;
+  function releaseOriginal(){
+    reading?.abort();reading=null;
+    if(originalURL)URL.revokeObjectURL(originalURL);
+    originalURL='';delete full.dataset.ready;full.onerror=null;full.removeAttribute('src');
+  }
+  function clearReview(){
+    releaseOriginal();
+    for(const url of thumbs.values())URL.revokeObjectURL(url);
+    thumbs.clear();
+  }
+  async function privateThumb(img,p){
+    const access=writeAccess;
+    try{
+      if(!thumbs.has(p.id)){
+        const blob=await request(reviewUrl(p.id)+'/thumb',{},true);
+        if(!canManage||access!==writeAccess||!img.isConnected||!submissions.some(s=>s.id===p.id))return;
+        if(!thumbs.has(p.id))thumbs.set(p.id,URL.createObjectURL(blob));
+      }
+      img.src=thumbs.get(p.id);
+    }catch{img.alt=t('previewError')}
+  }
+  async function readOriginal(p){
+    const ctrl=new AbortController();reading=ctrl;
+    const signal=ctrl.signal;
+    $('#missing').textContent=t('reading');
+    $('#missing').hidden=false;full.hidden=true;
+    try{
+      const slices=[];
+      for(let i=0;i<Math.ceil(p.size/partSize);i++){
+        const part=await request(reviewUrl(p.id)+'/'+i,{signal:AbortSignal.any?AbortSignal.any([signal,timeout()]):signal},true);
+        if(signal.aborted)return;
+        slices.push(part);
+        if(p.size>partSize)$('#missing').textContent=t('reading')+' '+Math.round(Math.min(1,(i+1)*partSize/p.size)*100)+'%';
+      }
+      const blob=new Blob(slices,{type:p.mime});
+      if(blob.size!==p.size)throw Error('Invalid size');
+      if(!reviewing()||ctrl!==reading||signal.aborted||visible[viewIndex]?.id!==p.id)return;
+      originalURL=URL.createObjectURL(blob);
+      full.src=originalURL;
+      await full.decode();
+      if(ctrl!==reading||!reviewing()||!viewer.open||visible[viewIndex]?.id!==p.id)return;
+      full.dataset.ready=p.id;full.hidden=false;$('#missing').hidden=true;accept.disabled=deciding;
+    }catch{
+      if(signal.aborted||ctrl!==reading)return;
+      $('#missing').textContent=t('previewError');$('#missing').hidden=false;accept.disabled=true;
+    }
+  }
+
+  function updateReviewCount(){
+    $('#waiting').textContent=submissions.length;
+    $('#waiting').hidden=!canManage||!submissions.length;
+  }
+  async function loadReview(){
+    if(!canManage||deciding)return;
+    const seq=++reviewRevision;
+    $('#reloadReview').disabled=true;
+    try{
+      const data=await request('/api/review',{signal:writeAccess.signal});
+      if(seq!==reviewRevision||!canManage)return;
+      if(!Array.isArray(data.photos))throw new Error(t('reviewError'));
+      for(const [id,url] of thumbs)if(!data.photos.some(p=>p.id===id)){URL.revokeObjectURL(url);thumbs.delete(id)}
+      submissions=data.photos;reviewLoaded=true;reviewFailed=false;
+    }catch{
+      if(seq!==reviewRevision||!canManage)return;
+      reviewFailed=true;
+    }finally{
+      if(seq===reviewRevision){
+        $('#reloadReview').disabled=false;
+        updateReviewCount();
+        if(reviewing()&&!viewer.open)render();
+      }
+    }
+  }
+  $('#reloadReview').onclick=loadReview;
+  let revision=0;
+  async function refresh(){
+    const seq=++revision;
+    try{
+      const data=await request(api);
+      if(seq!==revision)return;
+      if(!Array.isArray(data.photos))throw new Error(t('loadError'));
+      photos=data.photos;covers=data.covers||{};loaded=true;failed=false;
+      if(canManage!==(!!session&&data.canManage===true))setAccess(!!session&&data.canManage===true);
+    }catch{if(seq!==revision)return;failed=true;if(!session)setAccess(false)}
+    if(!viewer.open)render();
+    if(canManage&&!reviewing())loadReview();
+  }
+  $('#refresh').onclick=refresh;
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted){clearReview();setAccess(false);render();refresh()}
+  });
+  let toastTimer;
+  function toast(msg){
+    const el=$('#toast');
+    (viewer.open?viewer:document.body).append(el);
+    el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>el.hidden=true,3200)
+  }
+  $$('.dismiss').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+  function archive(){
+    const tags=Array.from(chosenTags,tagName);
+    $('#pickedTags').textContent=tags.join(lang==='zh'?'、':', ');
+    $('#archive').hidden=!queue.length;
+    if(!queue.length)return;
+    const first=queue[0];
+    const title=first.title.value.trim()||t('untitled');
+    const credit=first.author.value.trim()||t('anonymous');
+    $('#archive p').textContent=title+' — '+credit+'\n'+[t(form.elements.album.value),...tags].join(' · ');
+  }
+  function changeAlbum(){
+    choices($('#tagOptions'),chosenTags,form.elements.album.value,archive);
+    archive();
+  }
+  $$('#form input[name=album]').forEach(radio=>radio.onchange=changeAlbum);
+  $('#consent').onchange=()=>lock(false);
+  $$('.upload').forEach(b=>b.onclick=()=>{
+    if(busy)return;
+    form.elements.album.value=names.includes(current)?current:'earth';
+    $('#message').textContent=window.LOCAL_PREVIEW?t('preview'):'';
+    $('#consent').checked=false;
+    changeAlbum();lock(false);
+    uploader.showModal();uploader.scrollTop=0;
+  });
+  const submit=$('#submit'),files=$('#files'),message=$('#message'),progress=$('#progress');
+  const sizeText=n=>n<1048576?Math.ceil(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+  const pending=$('#pending');
+  function summary(){
+    const hasFiles=queue.length>0;
+    drop.classList.toggle('more',hasFiles);
+    $('#drop span').textContent=t(hasFiles?'addMore':'select');
+    $('#selection').hidden=!hasFiles;
+    $('#selection').textContent=t('picked')+' '+count(queue.length)+' · '+sizeText(queue.reduce((sum,q)=>sum+q.file.size,0));
+    archive();
+  }
+  function lock(flag){
+    busy=flag;
+    $('#uploader fieldset').disabled=flag;
+    $$('#uploader .dismiss').forEach(el=>el.disabled=flag);
+    submit.disabled=(!canManage&&!$('#consent').checked)||!!window.LOCAL_PREVIEW||flag||queue.length===0;
+    submit.textContent=flag?t('busy'):t(canManage?'send':'submitReview')+(queue.length?' ('+queue.length+')':'');
+    progress.hidden=!flag;
+    if(!flag)summary();
+  }
+  function discard(item){
+    item.discarded=true;
+    if(item.upload){
+      const job=item.upload;item.upload=null;
+      request('/api/upload/'+job.id,{method:'DELETE',headers:{'x-upload-id':job.secret}}).catch(()=>{});
+    }
+    previews.unobserve(item.row);
+    if(item.url)URL.revokeObjectURL(item.url);
+    item.thumb=null;
+    item.image.removeAttribute('src');
+    item.row.remove();
+    queue=queue.filter(q=>q!==item);
+  }
+  function select(files){
+    if(!uploader.open||busy)return;
+    const errors=[],fragment=document.createDocumentFragment();
+    const fingerprint=file=>JSON.stringify([file.name,file.size,file.lastModified,file.webkitRelativePath]);
+    const known=new Set(queue.map(q=>fingerprint(q.file)));
+    for(const file of files){
+      if(!(['image/jpeg','image/webp','image/png'].includes(file.type)||(!file.type&&/\.(jpe?g|png|webp)$/i.test(file.name)))||!file.size){
+        errors.push(file.name+' · '+t('invalid'));continue
+      }
+      const key=fingerprint(file);
+      if(known.has(key))continue;
+      known.add(key);
+      const item={file,row:document.createElement('div'),image:new Image(),title:document.createElement('input')};
+      const del=document.createElement('button');
+      item.row.className='queued';item.image.alt='';
+      const info=document.createElement('div'),filename=document.createElement('small');
+      filename.textContent=file.name+' · '+sizeText(file.size);
+      filename.title=file.name;
+      item.title.placeholder=t('title');item.title.maxLength=120;
+      item.title.setAttribute('aria-label',t('title')+' '+file.name);
+
+      item.author=document.createElement('input');
+      item.author.placeholder=t('author');item.author.maxLength=60;
+      item.author.setAttribute('aria-label',t('author')+' '+file.name);
+      item.title.oninput=item.author.oninput=archive;
+      del.type='button';del.className='icon';del.setAttribute('aria-label',t('remove')+' '+file.name);
+      del.innerHTML='<svg><use href="#close"/></svg>';
+      del.onclick=()=>{discard(item);lock(false);if(!queue.length)message.textContent=''};
+      info.append(filename,item.title,item.author);
+      item.row.append(item.image,info,del);
+      queue.push(item);fragment.append(item.row);
+      rows.set(item.row,item);
+      previews.observe(item.row);
+    }
+    if(fragment.childElementCount)$('#consent').checked=false;
+    pending.append(fragment);
+    message.textContent=window.LOCAL_PREVIEW?t('preview'):errors.join('\n');
+    lock(false)
+  }
+  drop.onclick=()=>{if(!busy)files.click()};
+  files.onchange=()=>{select(files.files);files.value=''};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};
+  drop.ondragleave=()=>drop.classList.remove('drag');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');select(e.dataTransfer.files)};
+  uploader.oncancel=e=>{if(busy)e.preventDefault()};
+
+  uploader.onclose=()=>{
+    for(const item of queue)discard(item);
+    chosenTags.clear();$('.tag-picker').open=false;
+    form.reset();lock(false);
+  };
+  // Decode one original at a time, keeping only the small preview for each visible row.
+  const rows=new WeakMap();
+  const previews=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const item=rows.get(entry.target);
+      if(item&&!item.discarded)prepare(item).catch(()=>{item.image.alt=t('decode')});
+    }
+  },{root:pending,rootMargin:'120px'});
+  let decoder=Promise.resolve();
+  function prepare(item){
+    if(item.thumb)return item.thumb;
+    item.thumb=decoder.then(async()=>{
+      if(item.discarded)return;
+      const img=new Image(),url=URL.createObjectURL(item.file);
+      try{
+        img.src=url;
+        const thumb=await thumbnail(img);
+        if(item.discarded)return;
+        item.url=URL.createObjectURL(thumb);
+        item.image.src=item.url;
+        return thumb;
+      }finally{img.removeAttribute('src');URL.revokeObjectURL(url)}
+    });
+    decoder=item.thumb.then(()=>{},()=>{item.thumb=null});
+    return item.thumb;
+  }
+  async function thumbnail(img,edge=1280){
+    await img.decode().catch(()=>{throw new Error(t('decode'))});
+    const canvas=document.createElement('canvas'),ratio=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));
+    const context=canvas.getContext('2d');context.fillStyle='#f8f7f3';context.fillRect(0,0,canvas.width,canvas.height);
+    context.imageSmoothingQuality='high';context.drawImage(img,0,0,canvas.width,canvas.height);
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error(t('decode'))),'image/jpeg',.88));
+  }
+  const partSize=4*1024*1024;
+  const timeout=()=>AbortSignal.timeout(240000);
+  async function sendPhoto(item,album,owner,report){
+    const file=item.file,thumb=await prepare(item);
+    if(item.discarded||owner!==canManage)throw new Error(t('readOnly'));
+    const mime=file.type||(/\.png$/i.test(file.name)?'image/png':/\.webp$/i.test(file.name)?'image/webp':'image/jpeg');
+    const desc={
+      owner,album,mime,title:item.title.value.trim(),author:item.author.value.trim(),
+      size:file.size,tags:[...chosenTags],consent:owner?null:'gx-display-v2'
+    };
+    if(!owner&&!$('#consent').checked)throw new Error(t('consent'));
+    const metadata=JSON.stringify(desc);
+    if(!item.upload||item.upload.metadata!==metadata){
+      const previous=item.upload;
+      if(previous){
+        item.upload=null;
+        request('/api/upload/'+previous.id,{method:'DELETE',headers:{'x-upload-id':previous.secret}}).catch(()=>{});
+      }
+      const start=await request('/api/upload',{method:'POST',body:metadata,headers:{'content-type':'application/json'},signal:timeout()});
+      item.upload={metadata,...start,offset:0};
+    }
+    const job=item.upload,url='/api/upload/'+job.id;
+    const upload=async(sub,body,method='PUT')=>{
+      for(let attempt=0;;attempt++){
+        if(item.discarded||owner!==canManage)throw new Error(t('readOnly'));
+        try{
+          return await request(url+'/'+sub,{method,body,headers:{'x-upload-id':job.secret,'content-type':'application/octet-stream'},signal:timeout()});
+        }catch(error){
+          if([403,404,409].includes(error.status))item.upload=null;
+          if(attempt>=2||error.status<500&&error.status!==408)throw error;
+          await clientWait(700*2**attempt)
+        }
+      }
+    };
+    while(job.offset<file.size){
+      const piece=file.slice(job.offset,job.offset+job.chunk);
+      await upload(job.offset/job.chunk,piece);
+      job.offset+=piece.size;report(Math.min(job.offset,file.size-1))
+    }
+    if(!job.hasThumb){await upload('thumb',thumb);job.hasThumb=true}
+    const {photo}=await upload('finish',undefined,'POST');
+    item.upload=null;report(file.size);return photo;
+  }
+
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if((!canManage&&!$('#consent').checked)||busy||!queue.length||window.LOCAL_PREVIEW)return;
+    const access=writeAccess,owner=canManage;
+    const album=form.elements.album.value;
+    lock(true);
+    const batch=queue.slice(),errors=[];
+    const total=batch.reduce((sum,q)=>sum+q.file.size,0);
+    let done=0,next=0,transferred=0;
+    function update(){
+      progress.value=transferred/total;
+      message.textContent=t('busy')+' · '+Math.floor(100*progress.value)+'%　'+t('complete')+' '+done+' / '+batch.length;
+    }
+    update();
+    async function consume(){
+      while(access===writeAccess&&next<batch.length){
+        const item=batch[next++];
+        let sent=0;
+        try{
+          const photo=await sendPhoto(item,album,owner,bytes=>{
+            if(access!==writeAccess)return;
+            transferred+=bytes-sent;sent=bytes;update();
+          });
+          if(access!==writeAccess)return;
+          if(owner){revision++;photos.unshift(photo)}
+          done++;discard(item);update();
+        }catch(err){
+          errors.push(item.file.name+' · '+(err instanceof TypeError||err instanceof DOMException?t('failed'):err.message))
+        }
+      }
+    }
+    await Promise.allSettled([consume(),consume()]);
+    if(access!==writeAccess)return;
+    lock(false);
+
+    if(done&&owner){
+      resetFilters();
+      render();
+    }
+    const result=t(owner?'done':'submitted');
+    if(errors.length){
+      message.textContent=[result+' '+done+' / '+batch.length,...errors].join('\n');
+      submit.textContent=t('retry')+' ('+queue.length+')';
+      return;
+    }
+    uploader.close();
+    if(owner){
+      if(current!==album)location.hash=album;
+      else window.scrollTo(0,0);
+    }
+    toast(result+' · '+count(done));
+  };
+  const full=$('#photo');
+  const coverButton=$('#cover');
+  function updateCoverAction(){
+    if(!canManage||reviewing())return;
     const p=visible[viewIndex];
+    if(!p)return;
+    const selected=covers[p.album]===p.id;
+    coverButton.classList.toggle('current',selected);
+    coverButton.disabled=moveButton.disabled=savingCover||moving;
+    $('#remove').disabled=savingCover;
+    $('#cover span').textContent=t(savingCover?'saving':selected?'restore':'setCover');
+    $('#cover use').setAttribute('href',selected?'#stack':'#image');
+  }
+  coverButton.onclick=async()=>{
+    const photo=visible[viewIndex];
+    if(!canManage||reviewing()||!photo||savingCover)return;
+    const reset=covers[photo.album]===photo.id;
+    savingCover=true;
+    updateCoverAction();
+    try{
+      const {album,cover}=await request(source(photo.id)+'/cover',{
+        method:reset?'DELETE':'PUT',headers:{'x-current-album':photo.album},signal:AbortSignal.timeout(20000)
+      });
+      if(!canManage)return;
+      revision++;
+      covers[album]=cover;
+      showCovers();
+      markCovers();
+      toast(t(album)+' · '+t(cover?'chosen':'restored'));
+    }catch(err){
+      if(canManage)toast(err instanceof TypeError||err instanceof DOMException?t('failed'):err.message);
+    }finally{
+      savingCover=false;updateCoverAction();
+    }
+  };
+
+  const accept=$('#accept'),reject=$('#reject');
+  function openPhoto(idx){
+    if(deciding||confirmBox.open||moveDialog.open||moving)return;
+    if(!visible.length){viewer.close();return}
+    viewIndex=(idx+visible.length)%visible.length;
+    const p=visible[viewIndex],review=reviewing();
+    moveButton.hidden=!canManage;
+    moveButton.disabled=moving||savingCover;
+    coverButton.hidden=$('#remove').hidden=!canManage||review;
+    $('#decide').hidden=$('#reviewDetails').hidden=!review;
+    $('#reviewDetails').textContent=review?[t(p.album),new Date(p.created).toLocaleDateString(document.documentElement.lang),...photoTags(p).map(tagName)].join(' · '):'';
+    releaseOriginal();accept.disabled=true;
+    updateCoverAction();
     $('#position').textContent=t(p.album)+'　'+(viewIndex+1)+' / '+visible.length;
     printCredit($('#caption'),p);
     $('#prevBtn').hidden=$('#nextBtn').hidden=visible.length<2;
-    $('#missing').hidden=true;full.hidden=false;
+    $('#missing').hidden=true;full.hidden=false;$('#missing').textContent=t('previewError');
     full.alt=p.title||t(p.album);
-    loadPhoto(full,p.file,()=>{full.hidden=true;$('#missing').hidden=false});
     if(!viewer.open)viewer.showModal();
+    if(review)readOriginal(p);
+    else showPublic(full,p,()=>{full.hidden=true;$('#missing').hidden=false});
   }
-  viewer.onclose=()=>{full.onerror=null;full.removeAttribute('src');$('#caption').replaceChildren()};
-  $('#viewer .dismiss').onclick=()=>viewer.close();
-    $('#prevBtn').onclick=()=>openPhoto(viewIndex-1);
+  viewer.oncancel=e=>{if(deciding||moving)e.preventDefault()};
+  viewer.onclose=()=>{
+    releaseOriginal();$('#reviewDetails').textContent='';$('#caption').replaceChildren();
+    if(reviewing())render();
+  };
+  $('#prevBtn').onclick=()=>openPhoto(viewIndex-1);
   $('#nextBtn').onclick=()=>openPhoto(viewIndex+1);
   viewer.onkeydown=e=>{
     if(e.key==='ArrowRight')openPhoto(viewIndex+1);
@@ -708,20 +1514,145 @@ header nav{gap:16px}
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))openPhoto(viewIndex+(dx<0?1:-1));
     start=null;
   };
-  $$('.chapter').forEach(chapter=>{
-    const cover=photos.find(p=>p.album===chapter.hash.slice(1)&&p.cover);
-    if(!cover)return;
-    const img=new Image();
-    img.className='cover-photo';img.alt='';
-    img.onload=()=>chapter.classList.add('has-photo');
-    chapter.querySelector('canvas').after(img);
-    img.src=cover.file;
-  });
-  window.addEventListener('hashchange',()=>{
-    if(viewer.open)viewer.close();
-    resetFilters();render();window.scrollTo(0,0);
-  });
-  translate();
+
+  function moveControls(){
+    $('#moveForm fieldset').disabled=moving;
+    $$('#moveDialog .dismiss').forEach(button=>button.disabled=moving);
+    const selected=moveForm.elements.destination.value;
+    saveMove.disabled=moving||!moveTarget||!names.includes(selected)||selected===moveTarget.from;
+    saveMove.textContent=t(moving?'saving':'save');
+  }
+  moveButton.onclick=()=>{
+    const p=visible[viewIndex];
+    if(!p||!canManage||!viewer.open||savingCover||moving||deciding)return;
+    const pending=reviewing(),cover=!pending&&covers[p.album]===p.id;
+    moveTarget={id:p.id,from:p.album,pending};
+    $('#moveName').textContent=[p.title,author(p)].filter(Boolean).join(' · ');
+    $('#moveFrom').textContent=t('currentAlbum')+' · '+t(p.album);
+    if(pending)privateThumb($('#moveImage'),p);else $('#moveImage').src=displayUrl(p);
+    $('#moveNote').textContent=t(pending?'movePending':cover?'moveCover':'moveHelp');
+    $('#moveError').textContent='';
+    moveForm.elements.destination.value=p.album;
+    moveControls();
+    moveDialog.showModal();
+    moveForm.querySelector('input:checked')?.focus();
+  };
+  moveForm.onchange=moveControls;
+  moveDialog.oncancel=e=>{if(moving)e.preventDefault()};
+  moveDialog.onclose=()=>{
+    moveTarget=null;
+    $('#moveImage').removeAttribute('src');
+  };
+  moveForm.onsubmit=async event=>{
+    event.preventDefault();
+    if(!canManage||moving||!moveDialog.open||!moveTarget||!viewer.open||savingCover||deciding)return;
+    const {id,from,pending}=moveTarget,access=writeAccess;
+    const album=moveForm.elements.destination.value;
+    if(!names.includes(album)||from===album||visible[viewIndex]?.id!==id||pending!==reviewing())return;
+    moving=true;moveControls();
+    $('#moveError').textContent='';
+    try{
+      const path=(pending?reviewUrl(id):source(id))+'/album';
+      const result=await request(path,{
+        method:'PUT',headers:{'content-type':'application/json'},
+        body:JSON.stringify({from,album}),signal:AbortSignal.timeout(30000)
+      });
+      if(access!==writeAccess)return;
+      if(result.id!==id||result.album!==album)throw new Error(t('moveStale'));
+      if(pending){
+        reviewRevision++;$('#reloadReview').disabled=false;
+      }else{
+        revision++;
+        if(covers[from]===id)delete covers[from];
+        showCovers();
+      }
+      const item=(pending?submissions:photos).find(p=>p.id===id);
+      if(item)item.album=album;
+      moveDialog.close();
+      moving=false;
+      render();
+      if(viewer.open){
+        const index=visible.findIndex(p=>p.id===id);
+        if(index<0)viewer.close();
+        else openPhoto(index);
+      }
+      toast(t('moved')+(lang==='zh'?'「'+t(album)+'」':' '+t(album)));
+    }catch(error){
+      if(access!==writeAccess)return;
+      const reason=[404,409].includes(error.status)?t('moveStale'):
+        error instanceof TypeError||error instanceof DOMException?t('failed'):error.message;
+      if(moveDialog.open)$('#moveError').textContent=reason;
+      else toast(reason);
+    }finally{
+      moving=false;moveControls();
+    }
+  };
+
+  function pendingLock(flag){
+    deciding=flag;
+    for(const button of $$('#viewer button'))button.disabled=flag;
+    accept.disabled=flag||!full.dataset.ready||full.dataset.ready!==visible[viewIndex]?.id;
+    accept.textContent=t(flag?'reviewing':'approve');
+  }
+  function finishReview(id){
+    reviewRevision++;
+    $('#reloadReview').disabled=false;
+    if(thumbs.has(id)){URL.revokeObjectURL(thumbs.get(id));thumbs.delete(id)}
+    submissions=submissions.filter(p=>p.id!==id);
+    reviewFailed=false;updateReviewCount();
+    viewer.close();render();
+  }
+  accept.onclick=async()=>{
+    if(!reviewing()||deciding||!viewer.open||accept.disabled)return;
+    const {id,album}=visible[viewIndex],access=writeAccess;
+    if(full.dataset.ready!==id)return;
+    pendingLock(true);
+    try{
+      const thumb=await thumbnail(full,1800);
+      if(access!==writeAccess||!reviewing()||!viewer.open||visible[viewIndex]?.id!==id)return;
+      const {photo}=await request(reviewUrl(id),{method:'POST',body:thumb,headers:{'x-current-album':album,'content-type':'image/jpeg'},signal:timeout()});
+      if(access!==writeAccess)return;
+      revision++;photos.unshift(photo);finishReview(id);
+      toast(t('approved'));
+    }catch(error){
+      if(access===writeAccess)toast(error instanceof TypeError||error instanceof DOMException?t('failed'):error.message);
+    }finally{pendingLock(false)}
+  };
+  function confirmRemoval(review){
+    if(!canManage||review!==reviewing()||deciding||!viewer.open)return;
+    const p=visible[viewIndex];
+    $('#deleteTitle').textContent=t(review?'rejectTitle':'question');
+    $('#confirm p').textContent=t(review?'rejectCopy':covers[p.album]===p.id?'coverDelete':'notice');
+    $('#yes').textContent=t(review?'reject':'delete');
+    $('#deleteMessage').textContent='';confirmBox.showModal();
+  }
+  $('#remove').onclick=()=>confirmRemoval(false);
+  reject.onclick=()=>confirmRemoval(true);
+  confirmBox.oncancel=e=>{if($('#yes').disabled)e.preventDefault()};
+  $('#yes').onclick=async()=>{
+    if(!canManage||!confirmBox.open||deciding)return;
+    const id=visible[viewIndex].id,review=reviewing(),access=writeAccess;
+    $$('#confirm button').forEach(b=>b.disabled=true);
+    deciding=true;
+    try{
+      await request(review?reviewUrl(id):source(id),{method:'DELETE',signal:timeout()});
+      if(access!==writeAccess)return;
+      confirmBox.close();
+      if(review){
+        finishReview(id);toast(t('rejected'));return;
+      }
+      revision++;
+      for(const album of names)if(covers[album]===id)delete covers[album];
+      showCovers();
+      photos=photos.filter(p=>p.id!==id);viewer.close();render();toast(t('removed'));
+    }catch(error){
+      $('#deleteMessage').textContent=error instanceof TypeError||error instanceof DOMException?t('failed'):error.message;
+    }finally{
+      deciding=false;
+      $$('#confirm button').forEach(b=>b.disabled=false)
+    }
+  };
+  setAccess(false);translate();refresh();
 })();
 </script>
 </body></html>
