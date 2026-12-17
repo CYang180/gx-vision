@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RWnFNofixgwwWBDw6Jehs73uaMEFpyPCVEnxR5oo488='; style-src 'unsafe-inline'; connect-src https://miglgpwrwowoyiuxitgc.supabase.co; img-src 'self' data: blob: https://miglgpwrwowoyiuxitgc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+vpRO+pUkwZy/zzhTuGUwOvhrH703gCQKsRPKZ1z0HE='; style-src 'unsafe-inline'; connect-src https://miglgpwrwowoyiuxitgc.supabase.co; img-src 'self' data: blob: https://miglgpwrwowoyiuxitgc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8f7f3">
 <meta name="description" content="观象VISION，摄影作品集。见天地，见众生，见自己。">
@@ -1085,15 +1085,27 @@ body:not(.managing) #caption{text-align:center}
   function showPublic(img,photo,failed){
     let attempts=0;
     const file=displayUrl(photo);
+    const backup=remote+'/photos/'+photo.id;
+    const active=()=>img.isConnected&&img.onerror===retry&&img.dataset.photo===photo.id;
     img.dataset.photo=photo.id;
     function retry(){
-      if(img.getAttribute('src')!==file)return;
+      if(!active())return;
       if(++attempts>2){img.onerror=null;failed();return}
       setTimeout(()=>{
-        if(img.isConnected&&img.onerror===retry&&img.getAttribute('src')===file)img.src=file;
+        if(active())img.src=attempts===1?backup:file;
       },attempts===1?700:2000)
     }
     img.onerror=retry;img.src=file;
+    if(file!==backup)setTimeout(()=>{
+      if(!active()||attempts||img.complete||!img.getClientRects().length)return;
+      const box=img.getBoundingClientRect();
+      if(box.top>=innerHeight||box.bottom<=0)return;
+      const alternate=new Image();
+      alternate.onload=()=>{
+        if(active()&&!attempts&&!img.complete){attempts=1;img.src=backup}
+      };
+      alternate.src=backup;
+    },8000);
   }
   const thumbs=new Map();
   let originalURL='',reading=null;
